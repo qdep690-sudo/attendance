@@ -151,7 +151,8 @@ def daily(rows):
         # Earliest check in and latest check out; every break is kept.
         e["checkIn"], e["checkOut"] = e["checkIn"][:1], e["checkOut"][-1:]
         breaks, out = timedelta(), None
-        for t, kind in sorted([(t, "o") for t in e["breakOut"]] + [(t, "i") for t in e["breakIn"]]):
+        for t, kind in sorted([(t, "o") for t in e["breakOut"]] + [(t, "i") for t in e["breakIn"]],
+                              key=lambda p: (p[0], p[1] == "i")):
             if kind == "o":
                 out = out or t
             elif out:
