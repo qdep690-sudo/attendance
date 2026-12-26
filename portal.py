@@ -57,31 +57,64 @@ def redirect(url):
 
 
 CSS = """
-:root{--ink:#1c2434;--mute:#667085;--line:#e6e8ef;--brand:#4f46e5;--soft:#eef2ff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',sans-serif;background:#f5f6fb;color:var(--ink)}
-header{background:linear-gradient(90deg,#312e81,#4f46e5);color:#fff;display:flex;flex-wrap:wrap;gap:8px;
-align-items:center;padding:12px 24px}header b{margin-right:auto;font-size:18px}header form{margin:0}
-header a{color:#e0e7ff;text-decoration:none;padding:7px 12px;border-radius:8px}
-header a.on,header a:hover{background:#ffffff26;color:#fff}
-main{max-width:1180px;margin:auto;padding:24px 16px}h1{margin:0 0 18px;font-size:26px}h2{font-size:17px;margin:0 0 12px}
+:root{--ink:#0f2537;--mute:#5c6b7a;--line:#dce6f0;--brand:#0470b9;--brand-dark:#035792;--soft:#e8f3fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',sans-serif;background:#f4f8fc;color:var(--ink)}
+header{background:#fff;border-bottom:3px solid var(--brand);box-shadow:0 1px 6px #0f25370d;
+display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 24px}
+.brand{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0}
+.brand img{height:34px;width:auto;display:block}
+.who{display:flex;flex-direction:column;margin-right:auto;line-height:1.25}
+.who b{font-size:15px;color:var(--ink)}.who span{font-size:12px;color:var(--mute)}
+.nav-wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+header form{margin:0}
+header nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+header nav a{color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:500;font-size:14px}
+header nav a.on{background:var(--brand);color:#fff}
+header nav a:hover:not(.on){background:var(--soft);color:var(--brand)}
+main{max-width:1180px;margin:auto;padding:24px 16px}h1{margin:0 0 18px;font-size:25px}h2{font-size:17px;margin:0 0 12px}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;
-box-shadow:0 2px 8px #1018280a}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0}
+box-shadow:0 2px 8px #0f25370a}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0}
+.stack{display:flex;flex-direction:column;gap:12px}.stack button{align-self:flex-start}
 label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:4px}
-input,select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid #d0d5dd;border-radius:9px;background:#fff}
+input,select,textarea{font:inherit;font-size:14px;padding:9px 11px;border:1px solid #c9d6e3;border-radius:9px;background:#fff;color:var(--ink)}
+textarea{width:100%;resize:vertical;min-height:68px}
 button,.btn{font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border:0;border-radius:9px;
 background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-.alt{background:var(--soft);color:var(--brand)}.green{background:#067647}header button{background:#ffffff26}
+button:hover,.btn:hover{background:var(--brand-dark)}
+.alt{background:var(--soft);color:var(--brand)}.alt:hover{background:#d7ebfa}
+.green{background:#059f06}.green:hover{background:#048205}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:18px}
-.stats .card{margin:0}.stats span{color:var(--mute);font-size:13px}.stats strong{display:block;font-size:28px}
+.stats .card{margin:0}.stats span{color:var(--mute);font-size:13px}.stats strong{display:block;font-size:28px;color:var(--brand)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
-th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--mute);background:#f9fafb}
-th,td{padding:11px 12px;border-bottom:1px solid var(--line)}tr:hover td{background:#fafaff}
+th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--mute);background:#f6f9fc}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}tr:hover td{background:#f8fbff}
 td form{display:inline-flex;gap:6px;margin-right:6px}
 .pill{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:600;font-size:13px}
-.checkIn{background:#dcfae6;color:#067647}.breakOut{background:#fef0c7;color:#93370d}
-.breakIn{background:#d1e9ff;color:#175cd3}.checkOut{background:#fee4e2;color:#b42318}
-.none{color:#c0c5d0}summary{cursor:pointer;font-weight:600}.empty{text-align:center;color:var(--mute);padding:28px}
-.login{max-width:360px;margin:10vh auto}.login form{flex-direction:column;align-items:stretch}
+.checkIn,.badge-ok{background:#e7f7e7;color:#067647}.breakOut{background:#fef4e0;color:#9a5b00}
+.breakIn{background:#e8f3fb;color:#0470b9}.checkOut,.badge-miss{background:#fee4e2;color:#b42318}
+.alert-warn{background:#fff8eb;border:1px solid #f8b041;border-left:4px solid #f8b041;color:#7a4b00;
+border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:14px;line-height:1.45}
+.task-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.task-head h2{margin:0}.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.task-text{white-space:pre-wrap;min-width:180px;max-width:420px;word-break:break-word;line-height:1.45}
+.none{color:#b0bcc8}summary{cursor:pointer;font-weight:600}.empty{text-align:center;color:var(--mute);padding:28px}
+.login{max-width:400px;margin:8vh auto;padding:0 12px}
+.login-logo{display:block;max-width:220px;width:100%;height:auto;margin:4px auto 18px}
+.login form{flex-direction:column;align-items:stretch}
+.login h2{text-align:center;color:var(--mute);font-size:14px;font-weight:600;margin-bottom:16px}
+@media (max-width:720px){
+  header{padding:12px 14px;gap:10px}
+  .brand img{height:28px}
+  .who{order:1;min-width:120px}
+  .nav-wrap{width:100%;order:2;justify-content:space-between}
+  header nav{gap:4px}
+  header nav a{padding:6px 10px;font-size:13px}
+  main{padding:16px 12px}
+  h1{font-size:21px}
+  .card{padding:14px}
+  .row{flex-direction:column;align-items:stretch}
+  .row input,.row select,.row button,.row .btn,.stack button{width:100%;text-align:center}
+}
 """
 
 
@@ -90,16 +123,20 @@ def page(title, body, user=None, active=""):
     if user:
         links = [("/", "My attendance")]
         if user["role"] == "admin":
-            links = [("/admin/records", "Attendance"), ("/admin/people", "People")] + links
+            links = [("/admin/records", "Attendance"), ("/admin/tasks", "Tasks"), ("/admin/people", "People")] + links
         links.append(("/password", "Password"))
         nav = "".join(f'<a href="{u}" class="{"on" if u == active else ""}">{t}</a>' for u, t in links)
-        header = (f'<header><b>Attendance Portal</b>{nav}'
-                  '<form method="post" action="/logout"><button>Log out</button></form></header>')
+        today_label = f"{datetime.now(IST):%d %b %Y}"
+        header = (f'<header><a class="brand" href="/"><img src="/static/logo.png" alt="LinQway"></a>'
+                  f'<div class="who"><b>{escape(user["name"])}</b><span>{today_label}</span></div>'
+                  f'<div class="nav-wrap"><nav>{nav}</nav>'
+                  '<form method="post" action="/logout"><button class="alt">Log out</button></form></div></header>')
     else:
         body = f'<div class="login">{body}</div>'
     heading = f"<h1>{escape(title)}</h1>" if user else ""
     return HTMLResponse(f"""<!doctype html><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
 <style>{CSS}</style>{header}<main>{heading}{body}</main>""")
 
 
@@ -108,12 +145,12 @@ def card(body, title=""):
     return f'<section class="card">{heading}{body}</section>'
 
 
-def table(headers, rows):
+def table(headers, rows, empty_msg="No records for these dates"):
     """Cells are HTML: escape any stored text before passing it in."""
     head = "".join(f"<th>{h}</th>" for h in headers)
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in rows)
     if not rows:
-        body = f'<tr><td class="empty" colspan="{len(headers)}">No records for these dates</td></tr>'
+        body = f'<tr><td class="empty" colspan="{len(headers)}">{escape(empty_msg)}</td></tr>'
     return f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
 
 
@@ -205,10 +242,11 @@ def punches(start, end, device_emp_no=None):
 
 @router.get("/login")
 def login_form():
-    return page("Attendance login", card("""<form method="post" class="row">
+    return page("Attendance login", card("""<img class="login-logo" src="/static/logo.png" alt="LinQway">
+<h2>Attendance Portal</h2>
+<form method="post" class="row">
 <label>Employee ID<input name="emp_code" required autofocus></label>
-<label>Password<input name="password" type="password" required></label><button>Log in</button></form>""",
-                                        "Attendance Portal"))
+<label>Password<input name="password" type="password" required></label><button>Log in</button></form>"""))
 
 
 @router.post("/login")
@@ -230,7 +268,8 @@ def login(request: Request, emp_code: str = Form(), password: str = Form()):
         query("""UPDATE users SET failed_logins = (failed_logins+1) %% 5,
                  locked_until = CASE WHEN failed_logins >= 4 THEN now() + interval '15 minutes'
                  ELSE locked_until END WHERE id=%s""", (user["id"],))
-    return page("Attendance login", card('<p>Login failed. After 5 wrong tries, wait 15 minutes.</p>'
+    return page("Attendance login", card('<img class="login-logo" src="/static/logo.png" alt="LinQway">'
+                                         '<p>Login failed. After 5 wrong tries, wait 15 minutes.</p>'
                                          '<a class="btn" href="/login">Try again</a>'))
 
 
@@ -238,6 +277,12 @@ def login(request: Request, emp_code: str = Form(), password: str = Form()):
 def logout(request: Request):
     request.session.clear()
     return redirect("/login")
+
+
+def task_text_cell(value):
+    if not value:
+        return '<span class="none">-</span>'
+    return f'<div class="task-text">{escape(value)}</div>'
 
 
 @router.get("/")
@@ -250,10 +295,72 @@ def my_attendance(from_date: str = Query("", alias="from"), to_date: str = Query
     worked = sum((e["worked"] for e in days if e["worked"]), timedelta())
     rows = [[f"<b>{e['date']:%d %b %Y}</b> {e['date']:%a}", *time_cells(e),
              duration(e["break"]), duration(e["worked"])] for e in days]
-    body = (filters(first, last, "/") +
+
+    today = datetime.now(IST).date()
+    today_start, today_end = bounds(today, today)
+    checked_in_today = bool(user["device_emp_no"] and query(
+        """SELECT 1 FROM attendance_punches
+           WHERE device_emp_no = %s AND punch_type = 'checkIn'
+             AND voided_by IS NULL AND punch_time >= %s AND punch_time < %s
+           LIMIT 1""",
+        (user["device_emp_no"], today_start, today_end)))
+    today_rows = query("SELECT * FROM daily_tasks WHERE user_id = %s AND task_date = %s",
+                       (user["id"], today))
+    today_task = today_rows[0] if today_rows else None
+    reminder = ""
+    if checked_in_today and not today_task:
+        reminder = ('<div class="alert-warn">'
+                    '<b>Daily task report needed:</b> You checked in today and have not submitted your '
+                    'tasks yet. Please enter at least one task before checking out (visible until midnight IST).'
+                    '</div>')
+
+    badge = ('<span class="pill badge-ok">Submitted</span>' if today_task
+             else '<span class="pill badge-miss">Not submitted</span>')
+    completed_val = escape(today_task["tasks_completed"]) if today_task else ""
+    blockers_val = escape(today_task["blockers"] or "") if today_task else ""
+    btn_label = "Update today's tasks" if today_task else "Save today's tasks"
+    task_card = card(f"""<div class="task-head"><h2>What did you do today?</h2>{badge}</div>
+<p class="sub">Entry for <b>{today:%d %b %Y}</b> (IST). You can edit today's entry until midnight IST.</p>
+{reminder}<form class="stack" method="post" action="/tasks">
+<label>Tasks completed (required)<textarea name="tasks_completed" required placeholder="List the tasks you completed today...">{completed_val}</textarea></label>
+<label>Pending work or blockers (optional)<textarea name="blockers" placeholder="Optional: any pending items or blockers...">{blockers_val}</textarea></label>
+<button>{btn_label}</button></form>""")
+
+    past_tasks = query(
+        """SELECT task_date, tasks_completed, blockers
+           FROM daily_tasks
+           WHERE user_id = %s AND task_date < %s
+           ORDER BY task_date DESC
+           LIMIT 60""",
+        (user["id"], today))
+    past_rows = [[f"<b>{t['task_date']:%d %b %Y}</b> {t['task_date']:%a}",
+                  task_text_cell(t["tasks_completed"]),
+                  task_text_cell(t["blockers"])] for t in past_tasks]
+
+    body = (task_card +
+            filters(first, last, "/") +
             stats([("Days present", len(days)), ("Hours worked", duration(worked))]) +
-            card(table(["Date", *HEADERS], rows)))
+            card(table(["Date", *HEADERS], rows), "Attendance") +
+            card(table(["Date", "Tasks completed", "Pending work / blockers"],
+                       past_rows, "No past task reports yet"), "Past task reports (read only)"))
     return page(f"Hello, {user['name']}", body, user, "/")
+
+
+@router.post("/tasks")
+def save_task(tasks_completed: str = Form(), blockers: str = Form(""), user=Depends(current_user)):
+    completed = tasks_completed.strip()
+    if not completed:
+        raise HTTPException(400, "Please enter at least one completed task")
+    pending = blockers.strip() or None
+    today = datetime.now(IST).date()
+    query("""INSERT INTO daily_tasks (user_id, task_date, tasks_completed, blockers)
+             VALUES (%s, %s, %s, %s)
+             ON CONFLICT (user_id, task_date) DO UPDATE
+             SET tasks_completed = EXCLUDED.tasks_completed,
+                 blockers = EXCLUDED.blockers,
+                 updated_at = now()""",
+          (user["id"], today, completed, pending))
+    return redirect("/")
 
 
 @router.get("/password")
@@ -400,27 +507,100 @@ def void_record(pid: int, note: str = Form(), back: str = Form(""), user=Depends
     return redirect("/admin/records?" + back)
 
 
+@router.get("/admin/tasks")
+def admin_tasks(from_date: str = Query("", alias="from"), to_date: str = Query("", alias="to"),
+                emp: str = "", user=Depends(admin_user)):
+    first, last = date_range(from_date, to_date)
+    start, end = bounds(first, last)
+    staff = query("SELECT emp_code, name FROM users WHERE role != 'admin' ORDER BY active DESC, name")
+    options = "".join(
+        f'<option value="{escape(u["emp_code"])}"'
+        f'{" selected" if u["emp_code"] == emp else ""}>{escape(u["name"])}</option>'
+        for u in staff)
+    select = f'<label>Person<select name="emp"><option value="">Everyone</option>{options}</select></label>'
+
+    task_sql = """SELECT t.task_date, t.tasks_completed, t.blockers, t.updated_at,
+                         u.name, u.emp_code
+                  FROM daily_tasks t
+                  JOIN users u ON u.id = t.user_id
+                  WHERE t.task_date >= %s AND t.task_date <= %s"""
+    task_params = [first, last]
+    if emp:
+        task_sql += " AND u.emp_code = %s"
+        task_params.append(emp)
+    task_rows = query(task_sql + " ORDER BY t.task_date DESC, u.name", task_params)
+
+    miss_sql = """SELECT DISTINCT (p.punch_time AT TIME ZONE 'Asia/Kolkata')::date AS task_date,
+                         u.name, u.emp_code
+                  FROM attendance_punches p
+                  JOIN users u ON u.device_emp_no = p.device_emp_no
+                  LEFT JOIN daily_tasks t ON t.user_id = u.id
+                    AND t.task_date = (p.punch_time AT TIME ZONE 'Asia/Kolkata')::date
+                  WHERE p.punch_time >= %s AND p.punch_time < %s
+                    AND p.punch_type = 'checkIn'
+                    AND p.voided_by IS NULL
+                    AND u.active
+                    AND u.role != 'admin'
+                    AND t.id IS NULL"""
+    miss_params = [start, end]
+    if emp:
+        miss_sql += " AND u.emp_code = %s"
+        miss_params.append(emp)
+    missing_rows = query(miss_sql + " ORDER BY task_date DESC, u.name", miss_params)
+
+    link = escape(urlencode({"from": first, "to": last, "emp": emp}))
+    export_button = f'<p><a class="btn green" href="/admin/export.xlsx?{link}">Download Excel</a></p>'
+    missing_table = table(
+        ["Date", "Name", "Login ID", "Status"],
+        [[f"{m['task_date']:%d %b %Y}", f"<b>{escape(m['name'])}</b>", escape(m["emp_code"]),
+          '<span class="pill badge-miss">Not submitted</span>'] for m in missing_rows],
+        "Everyone who checked in has submitted")
+    submitted_table = table(
+        ["Date", "Name", "Login ID", "Tasks completed", "Pending work / blockers", "Updated"],
+        [[f"{t['task_date']:%d %b %Y}", f"<b>{escape(t['name'])}</b>", escape(t["emp_code"]),
+          task_text_cell(t["tasks_completed"]), task_text_cell(t["blockers"]),
+          f"{t['updated_at'].astimezone(IST):%d %b %Y, %I:%M %p}"] for t in task_rows],
+        "No task reports for these dates")
+
+    body = (filters(first, last, "/admin/tasks", select) +
+            stats([("Submitted reports", len(task_rows)), ("Checked in, not submitted", len(missing_rows))]) +
+            card(missing_table, "Who hasn't submitted") +
+            card(export_button + submitted_table, "Daily task reports"))
+    return page("Daily tasks", body, user, "/admin/tasks")
+
+
+def safe_excel(value):
+    if isinstance(value, str) and value and value[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + value
+    return value
+
+
 def sheet(ws, headers, rows, widths):
-    ws.append(headers)
+    ws.append([safe_excel(h) for h in headers])
     for row in rows:
-        ws.append(row)
+        ws.append([safe_excel(v) for v in row])
     for line in ws.iter_rows():
         for cell in line:
-            cell.alignment = Alignment(vertical="center", horizontal="center")
-            cell.border = Border(bottom=Side(style="thin", color="D0D5DD"))
             if isinstance(cell.value, str):
                 cell.data_type = "s"  # never run stored text as a formula
-            elif isinstance(cell.value, datetime):
-                cell.number_format = "dd-mmm-yyyy hh:mm AM/PM"
-            elif isinstance(cell.value, date):
-                cell.number_format = "dd-mmm-yyyy"
-            elif isinstance(cell.value, clock):
-                cell.number_format = "hh:mm AM/PM"
-            elif isinstance(cell.value, timedelta):
-                cell.number_format = "[h]:mm"
+                if "\n" in cell.value or len(cell.value) > 30:
+                    cell.alignment = Alignment(vertical="top", horizontal="left", wrap_text=True)
+                else:
+                    cell.alignment = Alignment(vertical="center", horizontal="center")
+            else:
+                cell.alignment = Alignment(vertical="center", horizontal="center")
+                if isinstance(cell.value, datetime):
+                    cell.number_format = "dd-mmm-yyyy hh:mm AM/PM"
+                elif isinstance(cell.value, date):
+                    cell.number_format = "dd-mmm-yyyy"
+                elif isinstance(cell.value, clock):
+                    cell.number_format = "hh:mm AM/PM"
+                elif isinstance(cell.value, timedelta):
+                    cell.number_format = "[h]:mm"
+            cell.border = Border(bottom=Side(style="thin", color="D0D5DD"))
     for cell in ws[1]:
         cell.font = Font(bold=True, color="FFFFFF")
-        cell.fill = PatternFill("solid", fgColor="4F46E5")
+        cell.fill = PatternFill("solid", fgColor="0470B9")
     for i, width in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = width
     ws.freeze_panes = "A2"
@@ -435,20 +615,47 @@ def excel_times(times):
 
 @router.get("/admin/export.xlsx")
 def export(from_date: str = Query("", alias="from"), to_date: str = Query("", alias="to"),
-           person: str = "", user=Depends(admin_user)):
+           person: str = "", emp: str = "", user=Depends(admin_user)):
     first, last = date_range(from_date, to_date)
-    entries = filtered(first, last, person)
+    entries = [p for p in filtered(first, last, person) if not emp or p["emp_code"] == emp]
+
+    task_sql = """SELECT t.task_date, t.tasks_completed, t.blockers, t.updated_at,
+                         u.emp_code, u.name
+                  FROM daily_tasks t
+                  JOIN users u ON u.id = t.user_id
+                  WHERE t.task_date >= %s AND t.task_date <= %s"""
+    task_params = [first, last]
+    if person:
+        task_sql += " AND u.device_emp_no = %s"
+        task_params.append(person)
+    if emp:
+        task_sql += " AND u.emp_code = %s"
+        task_params.append(emp)
+    task_rows = query(task_sql + " ORDER BY t.task_date DESC, u.name", task_params)
+    task_map = {(t["task_date"], t["emp_code"]): t for t in task_rows}
+
     book = Workbook()
     book.active.title = "Daily summary"
-    sheet(book.active, ["Date", "Day", "Login ID", "Name", *TYPES.values(), "Break time", "Worked hours"],
+    sheet(book.active, ["Date", "Day", "Login ID", "Name", *TYPES.values(),
+                        "Break time", "Worked hours", "Tasks completed", "Pending / blockers"],
           [[e["date"], f"{e['date']:%A}", e["code"], e["name"], *[excel_times(e[k]) for k in TYPES],
-            e["break"], e["worked"]] for e in daily(entries)],
-          [15, 13, 14, 20, 14, 18, 18, 14, 13, 15])
+            e["break"], e["worked"],
+            (task_map.get((e["date"], e["code"])) or {}).get("tasks_completed"),
+            (task_map.get((e["date"], e["code"])) or {}).get("blockers")]
+           for e in daily(entries)],
+          [15, 13, 14, 20, 14, 18, 18, 14, 13, 15, 42, 30])
     sheet(book.create_sheet("All entries"), ["Date and time", "Login ID", "Name", "Type", "Added by", "Note"],
           [[p["punch_time"].astimezone(IST).replace(tzinfo=None), p["emp_code"],
             p["name"] or p["device_name"], TYPES[p["punch_type"]], p["added_by"], p["note"]]
            for p in entries if not p["voided_by"]],
           [24, 14, 20, 14, 14, 30])
+    sheet(book.create_sheet("Daily tasks"),
+          ["Date", "Day", "Login ID", "Name", "Tasks completed", "Pending / blockers", "Updated (IST)"],
+          [[t["task_date"], f"{t['task_date']:%A}", t["emp_code"], t["name"],
+            t["tasks_completed"], t["blockers"],
+            t["updated_at"].astimezone(IST).replace(tzinfo=None)]
+           for t in task_rows],
+          [15, 13, 14, 20, 44, 30, 22])
     out = io.BytesIO()
     book.save(out)
     return Response(out.getvalue(),

@@ -24,3 +24,15 @@ CREATE TABLE IF NOT EXISTS users (
     failed_logins INT NOT NULL DEFAULT 0,
     locked_until  TIMESTAMPTZ
 );
+
+CREATE TABLE IF NOT EXISTS daily_tasks (
+    id              BIGSERIAL PRIMARY KEY,
+    user_id         INT         NOT NULL REFERENCES users(id),
+    task_date       DATE        NOT NULL,
+    tasks_completed TEXT        NOT NULL,
+    blockers        TEXT,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (user_id, task_date)
+);
+CREATE INDEX IF NOT EXISTS daily_tasks_date_idx ON daily_tasks (task_date, user_id);
